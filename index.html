@@ -158,9 +158,12 @@ tr.tot td{border-top:1.5px solid var(--ink);border-bottom:0;padding-top:11px;fon
 .cn:first-child{padding-top:0}
 .cn .bar{width:4px;border-radius:2px;flex:0 0 4px;background:var(--c)}
 .cn .m{flex:1;min-width:0}
-.cn .m b{font-size:13px;font-weight:700;display:block}
-.cn .m p{font-size:12px;color:var(--mute);margin-top:3px}
-.cn .m .meta{font-size:11px;color:var(--faint);margin-top:5px}
+.cn .m b{font-size:13px;font-weight:700;display:block;line-height:1.4}
+.cn .m .grid{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:7px}
+.cn .m .k{font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--faint);text-transform:uppercase;white-space:nowrap;padding-top:1px}
+.cn .m .v{font-size:12px;color:var(--mute);line-height:1.45}
+.cn .m .v.st{color:var(--c);font-weight:650}
+@media(max-width:640px){.cn .m .grid{grid-template-columns:1fr;gap:1px}.cn .m .k{margin-top:5px}}
 .empty{text-align:center;padding:30px 16px}
 .empty .ic{width:42px;height:42px;border-radius:50%;background:var(--plan-s);color:var(--plan);
   display:flex;align-items:center;justify-content:center;margin:0 auto 11px;font-size:19px;font-weight:700}
@@ -352,7 +355,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);background:var(--card)}
 </section>
 
 <section id="s5">
-  <div class="sh"><div class="no">05</div><h2>Area of Concern</h2></div>
+  <div class="sh"><div class="no">05</div><h2>Area of Concern</h2><div class="note" id="cnNote"></div></div>
   <div class="card"><div class="card-b" id="cns"></div></div>
 </section>
 
@@ -412,6 +415,9 @@ const isM=()=>window.matchMedia("(max-width:640px)").matches;
 const svgOf=id=>document.getElementById(id).parentNode;
 const clear=g=>{while(g.firstChild)g.removeChild(g.firstChild);};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+/* two decimals normally, three when rounding would hide a miss */
+const spiTxt = v => (Number(v).toFixed(2)==="1.00" && Number(v)!==1)
+                    ? Number(v).toFixed(3) : Number(v).toFixed(2);
 const VAR  = KPI.actual - KPI.planned;
 const ELAP = KPI.elapsed / KPI.total * 100;
 const TONE = {good:"var(--plan)",info:"var(--actual)",warn:"var(--amber)",bad:"var(--red)"};
@@ -435,7 +441,7 @@ document.getElementById("kpis").innerHTML = [
   ["Actual progress",  f2(KPI.actual)+"%",  sg(KPI.actWeek)+"% this week",  "var(--actual)", ""],
   ["Variance",         sg(VAR)+"%",         VAR>=0?"Ahead of schedule":"Behind schedule",
                                             VAR>=0?"var(--plan)":"var(--red)", ""],
-  ["SPI",              Number(KPI.spi).toFixed(2), KPI.spi>=1?"On or above plan":"Below plan",
+  ["SPI",              spiTxt(KPI.spi), KPI.spi>=1?"On or above plan":"Below plan",
                                             KPI.spi>=1?"var(--ink)":"var(--red)", ""],
   ["Time elapsed",     f1(ELAP)+"%",        KPI.elapsed+" of "+KPI.total+" days", "var(--ink)", ""],
   ["Forecast finish",  KPI.forecast,        "Project completion date", "var(--actual)", "sm"]
@@ -571,14 +577,25 @@ addEventListener("resize",()=>{clearTimeout(_rz);_rz=setTimeout(()=>{
 })();
 
 /* ═════════ concerns ═════════ */
-document.getElementById("cns").innerHTML = (CONCERNS && CONCERNS.length)
-  ? CONCERNS.map(c=>`<div class="cn"><span class="bar" style="--c:${
-      c.level==="bad"?C.red:c.level==="warn"?C.amber:C.act}"></span>
-      <span class="m"><b>${esc(c.title)}</b><p>${esc(c.text)}</p>
-      <div class="meta">${esc(c.owner||"")}${c.owner&&c.due?" · ":""}${c.due?"Due "+esc(c.due):""}</div></span></div>`).join("")
+document.getElementById("cns").innerHTML = (typeof CONCERNS!=="undefined" && CONCERNS.length)
+  ? CONCERNS.map(c=>{
+      const col = c.level==="bad" ? C.red : c.level==="warn" ? C.amber : C.act;
+      return `<div class="cn" style="--c:${col}"><span class="bar"></span>
+        <span class="m"><b>${esc(c.issue)}</b><div class="grid">
+          <span class="k">Affected</span><span class="v">${esc(c.scope||"—")}</span>
+          <span class="k">Baseline</span><span class="v">${esc(c.baseline||"—")}</span>
+          <span class="k">Status</span><span class="v st">${esc(c.status||"—")}</span>
+        </div></span></div>`;}).join("")
   : `<div class="empty"><div class="ic">&#10003;</div>
      <p>No items recorded at this data date</p>
      <span>Issues and risks will appear here once logged</span></div>`;
+
+(function(){
+  const n = (typeof CONCERNS!=="undefined") ? CONCERNS.length : 0;
+  const bad = n ? CONCERNS.filter(c=>c.level==="bad").length : 0;
+  document.getElementById("cnNote").textContent =
+    n ? `${n} item${n>1?"s":""} · ${bad} overdue` : "";
+})();
 
 /* ═════════ archive ═════════ */
 (function(){
