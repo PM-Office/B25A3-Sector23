@@ -138,17 +138,16 @@ const ARCHIVE = [
   ]},
 
   { name:"Monthly Reports", sub:"Issued monthly", c:"#1668B3", open:false, items:[
-    // Monthly 02 — upload the PROJECT version only, then remove the //
-    // { no:"02", t:"Monthly Progress Report No. 02", d:"01 – 30 Nov 2026", f:"reports/<file name>.pdf" },
+    { no:"02", t:"Monthly Progress Report No. 02", d:"01 – 30 Nov 2026",
+      f:"reports/Monthly%20Report%2002%20B.25.A.3-Sector2,3-11%202026.pdf" },
     { no:"01", t:"Monthly Progress Report No. 01", d:"01 – 31 Oct 2026",
       f:"reports/Monthly%20Report%2001%20B.25.A.3-Sector2,3-10%202026.pdf" }
   ]},
 
   { name:"Weekly Reports", sub:"Issued weekly", c:"#1E8E5A", open:true, items:[
-    // reports 06, 07 and 08 are not uploaded yet — remove the // once they are
-    // { no:"08", t:"Progress Report No. 08", d:"07 – 13 Dec 2026", f:"reports/Sector23-14-12-2026-08.pdf" },
-    // { no:"07", t:"Progress Report No. 07", d:"30 Nov – 06 Dec 2026", f:"reports/Sector23-07-12-2026-07.pdf" },
-    // { no:"06", t:"Progress Report No. 06", d:"23 – 29 Nov 2026",     f:"reports/Sector23-30-11-2026-06.pdf" },
+    { no:"08", t:"Progress Report No. 08", d:"07 – 13 Dec 2026",     f:"reports/Sector23-14-12-2026-08.pdf" },
+    { no:"07", t:"Progress Report No. 07", d:"30 Nov – 06 Dec 2026", f:"reports/Sector23-07-12-2026-07.pdf" },
+    { no:"06", t:"Progress Report No. 06", d:"23 – 29 Nov 2026",     f:"reports/Sector23-30-11-2026-06.pdf" },
     { no:"05", t:"Progress Report No. 05", d:"16 – 22 Nov 2026",     f:"reports/Sector23-23-11-2026-05.pdf" },
     { no:"04", t:"Progress Report No. 04", d:"09 – 15 Nov 2026",     f:"reports/Sector23-16-11-2026-04.pdf" },
     { no:"03", t:"Progress Report No. 03", d:"02 – 08 Nov 2026",     f:"reports/Sector23-09-11-2026-03.pdf" },
