@@ -126,9 +126,8 @@ const CONCERNS = [
 /*      a space in a file name must be written as %20                   */
 const ARCHIVE = [
   { name:"Approved Baseline", sub:"Baseline Rev 03 — approved", c:"#6D52C4", open:false, items:[
-    // nothing uploaded yet — add the two lines below once the PDFs are in reports/
-    // { no:"BL", t:"Baseline Programme Rev 03",        d:"Approved", f:"reports/<file name>.pdf" },
-    // { no:"NR", t:"Baseline Narrative Report Rev 03", d:"Approved", f:"reports/<file name>.pdf" }
+    { no:"NR", t:"Baseline Narrative Report Rev 03", d:"Approved", f:"reports/Baseline-Narrative-Rev03.pdf" }
+    // programme PDF not uploaded — add a line here if it goes up later
   ]},
 
   { name:"Monthly Reports", sub:"Issued monthly", c:"#1668B3", open:false, items:[
