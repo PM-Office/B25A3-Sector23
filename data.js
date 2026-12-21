@@ -139,8 +139,7 @@ const ARCHIVE = [
   ]},
 
   { name:"Weekly Reports", sub:"Issued weekly", c:"#1E8E5A", open:true, items:[
-    // report 09 — remove the // once Sector23-21-12-2026-09.pdf is in reports/
-    // { no:"09", t:"Progress Report No. 09", d:"14 – 20 Dec 2026",     f:"reports/Sector23-21-12-2026-09.pdf" },
+    { no:"09", t:"Progress Report No. 09", d:"14 – 20 Dec 2026",     f:"reports/Sector23-21-12-2026-09.pdf" },
     { no:"08", t:"Progress Report No. 08", d:"07 – 13 Dec 2026",     f:"reports/Sector23-14-12-2026-08.pdf" },
     { no:"07", t:"Progress Report No. 07", d:"30 Nov – 06 Dec 2026", f:"reports/Sector23-07-12-2026-07.pdf" },
     { no:"06", t:"Progress Report No. 06", d:"23 – 29 Nov 2026",     f:"reports/Sector23-30-11-2026-06.pdf" },
