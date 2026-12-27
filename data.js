@@ -137,7 +137,7 @@ const ARCHIVE = [
       f:"reports/Monthly%20Report%2001%20B.25.A.3-Sector2,3-10%202026.pdf" }
   ]},
 
-  { name:"Weekly Reports", sub:"Issued weekly", c:"#1E8E5A", open:true, items:[
+  { name:"Weekly Reports", sub:"Issued weekly", c:"#1E8E5A", open:false, items:[
     { no:"09", t:"Progress Report No. 09", d:"14 – 20 Dec 2026",     f:"reports/Sector23-21-12-2026-09.pdf" },
     { no:"08", t:"Progress Report No. 08", d:"07 – 13 Dec 2026",     f:"reports/Sector23-14-12-2026-08.pdf" },
     { no:"07", t:"Progress Report No. 07", d:"30 Nov – 06 Dec 2026", f:"reports/Sector23-07-12-2026-07.pdf" },
