@@ -266,7 +266,7 @@ footer{margin-top:34px;border-top:1px solid var(--line);background:var(--card)}
   background:rgba(255,255,255,.22);overflow:hidden}
 #splash .sp-bar i{display:block;height:100%;width:100%;border-radius:2px;
   background:linear-gradient(90deg,#8FD3FF,#7CF0C0);
-  transform:translateX(-100%);animation:spfill 2.5s cubic-bezier(.4,0,.2,1) forwards}
+  transform:translateX(-100%);animation:spfill 4s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes spfill{to{transform:translateX(0)}}
 #splash .sp-by{margin-top:34px;font-size:11.5px;color:rgba(255,255,255,.72)}
 #splash .sp-by b{color:#fff;font-weight:700}
@@ -449,9 +449,9 @@ body.splashing{overflow:hidden}
     document.body.classList.remove("splashing");
     setTimeout(()=>sp.remove(),700);
   };
-  setTimeout(done,2500);
+  setTimeout(done,4000);
   /* never leave the page covered if something stalls */
-  setTimeout(()=>{ if(document.getElementById("splash")) done(); },6000);
+  setTimeout(()=>{ if(document.getElementById("splash")) done(); },8000);
 })();
 </script>
 <script>
